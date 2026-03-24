@@ -162,6 +162,18 @@
     .btn-forgive { background: linear-gradient(135deg,#ff6b81,#ff4757); color: #fff; }
     .btn-no      { background: #fff0f3; color: #7a4056; border: 2px solid #ffb3c1; }
 
+    /* ── Runaway "No" button ── */
+    .btn-no.runaway {
+      position: fixed;
+      transition: left 0.25s cubic-bezier(.4,2,.6,1), top 0.25s cubic-bezier(.4,2,.6,1), box-shadow 0.15s ease;
+      cursor: not-allowed !important;
+      z-index: 999;
+      user-select: none;
+    }
+    .btn-no.runaway:hover {
+      transform: none !important; /* override normal hover lift */
+    }
+
     /* ── Flower shower ── */
     .petal {
       position: fixed;
@@ -347,21 +359,51 @@
 
     /* ── No ── */
     let noCount = 0;
+    let runawayActive = false;
     const noLines = [
       'Please kar do na Pooja 😔 Sachchi sorry hun...',
       'Pooja please... bohot bura lag raha hai 🥺',
       'Ek baar maaf kar do na... bahut zyada miss karunga tumhe 💔',
+      'Yaar ruk jao! Button bhaag raha hai 😂 Maaf karo na please...',
     ];
+
+    function getRandomPos() {
+      const btnW = btnN.offsetWidth  || 160;
+      const btnH = btnN.offsetHeight || 50;
+      const margin = 20;
+      const x = margin + Math.random() * (window.innerWidth  - btnW - margin * 2);
+      const y = margin + Math.random() * (window.innerHeight - btnH - margin * 2);
+      return { x, y };
+    }
+
+    function makeRunaway() {
+      if (runawayActive) return;
+      runawayActive = true;
+
+      /* Snapshot current screen position before switching to fixed */
+      const rect = btnN.getBoundingClientRect();
+      btnN.classList.add('runaway');
+      btnN.style.left = rect.left + 'px';
+      btnN.style.top  = rect.top  + 'px';
+
+      /* On every hover/touch, jump to a new random spot */
+      function flee(e) {
+        e.preventDefault();
+        const { x, y } = getRandomPos();
+        btnN.style.left = x + 'px';
+        btnN.style.top  = y + 'px';
+      }
+
+      btnN.addEventListener('mouseover',  flee);
+      btnN.addEventListener('touchstart', flee, { passive: false });
+    }
+
     btnN.addEventListener('click', () => {
       noCount++;
       setExpression('crying');
       title.textContent = 'Uff... 💔';
-      msg.textContent   = noLines[Math.min(noCount-1, noLines.length-1)];
-      if (noCount >= 2) {
-        const dx = (Math.random()-0.5)*120, dy = (Math.random()-0.5)*40;
-        btnN.style.transform = `translate(${dx}px,${dy}px)`;
-        btnN.style.transition = 'transform 0.3s ease';
-      }
+      msg.textContent   = noLines[Math.min(noCount - 1, noLines.length - 1)];
+      if (noCount >= 2) makeRunaway();
     });
 
     /* ── Flower shower ── */
