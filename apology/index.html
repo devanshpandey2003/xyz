@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorry Pooja ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe0e9 0%, #ffccd5 50%, #ffd6e7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+      gap: 10px;
+      padding: 20px;
+    }
+
+    /* ── Floating Hearts ── */
+    .heart-bg {
+      position: fixed;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      font-size: 18px;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(0.6); opacity: 0; }
+      20%  { opacity: 0.5; }
+      80%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    /* ── Title & Message ── */
+    #page-title {
+      font-family: 'Pacifico', cursive;
+      color: #d63051;
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      text-align: center;
+      z-index: 5;
+      text-shadow: 0 2px 12px rgba(214,48,81,0.2);
+      transition: all 0.5s ease;
+    }
+    #page-msg {
+      color: #7a4056;
+      font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+      text-align: center;
+      max-width: 400px;
+      line-height: 1.6;
+      z-index: 5;
+      transition: all 0.5s ease;
+    }
+
+    /* ── Teddy Wrapper ── */
+    .teddy-wrap {
+      z-index: 5;
+      animation: teddyFloat 3s ease-in-out infinite;
+      transition: filter 0.5s ease;
+    }
+    @keyframes teddyFloat {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-14px); }
+    }
+    .teddy-wrap.happy {
+      animation: teddyBounce 0.6s ease infinite alternate;
+      filter: drop-shadow(0 0 22px rgba(255,100,140,0.6));
+    }
+    @keyframes teddyBounce {
+      0%   { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-10px) scale(1.04); }
+    }
+    .teddy-wrap.crying {
+      animation: teddyShake 0.35s ease-in-out infinite;
+    }
+    @keyframes teddyShake {
+      0%,100% { transform: translateX(0); }
+      25%      { transform: translateX(-7px) rotate(-2deg); }
+      75%      { transform: translateX(7px) rotate(2deg); }
+    }
+
+    /* ── SVG Teddy ── */
+    #teddy-svg {
+      width: 220px;
+      height: 260px;
+      overflow: visible;
+    }
+
+    /* Face parts that animate */
+    .eye-pupil { transition: all 0.4s ease; }
+
+    /* eyebrows */
+    .brow-l, .brow-r {
+      stroke: #5a3010;
+      stroke-width: 4;
+      stroke-linecap: round;
+      fill: none;
+      transition: d 0.4s ease;
+    }
+
+    /* mouth path */
+    #mouth-path {
+      fill: none;
+      stroke: #5a3010;
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: d 0.4s ease;
+    }
+
+    /* blush cheeks */
+    .blush { opacity: 0; transition: opacity 0.5s ease; }
+    .happy-state .blush { opacity: 1; }
+
+    /* tears */
+    .tear {
+      fill: #87ceeb;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .crying-state .tear { opacity: 1; }
+    .tear { animation: none; }
+    .crying-state .tear { animation: tearDrop 0.8s ease-in-out infinite; }
+    @keyframes tearDrop {
+      0%   { transform: translateY(0px); opacity: 1; }
+      100% { transform: translateY(18px); opacity: 0; }
+    }
+
+    /* heart on belly */
+    #belly-heart {
+      opacity: 0;
+      font-size: 22px;
+      transition: opacity 0.5s ease;
+    }
+
+    /* ── Buttons ── */
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 5;
+    }
+    .btn {
+      padding: 13px 28px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+    .btn:hover  { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn:active { transform: scale(0.97); }
+    .btn-forgive { background: linear-gradient(135deg,#ff6b81,#ff4757); color: #fff; }
+    .btn-no      { background: #fff0f3; color: #7a4056; border: 2px solid #ffb3c1; }
+
+    /* ── Flower shower ── */
+    .petal {
+      position: fixed;
+      top: -60px;
+      animation: petalFall linear forwards;
+      z-index: 99;
+      pointer-events: none;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-bg"></div>
+  <div id="petals"></div>
+
+  <div id="page-title">I'm Really Sorry, Pooja ❤️</div>
+  <p id="page-msg">Pooja, mujhe sachchi maafi chahiye... Galti ho gayi mujhse, dil se sorry hun. Please maaf kar do na 🥺</p>
+
+  <!-- ───── SVG Teddy Bear ───── -->
+  <div class="teddy-wrap" id="teddy-wrap">
+    <svg id="teddy-svg" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- ── Body ── -->
+      <ellipse cx="110" cy="195" rx="62" ry="68" fill="#c8945a"/>
+      <!-- belly -->
+      <ellipse cx="110" cy="205" rx="38" ry="42" fill="#e8c49a"/>
+
+      <!-- ── Arms ── -->
+      <ellipse cx="50" cy="185" rx="22" ry="42" fill="#c8945a" transform="rotate(15 50 185)"/>
+      <ellipse cx="170" cy="185" rx="22" ry="42" fill="#c8945a" transform="rotate(-15 170 185)"/>
+
+      <!-- ── Legs ── -->
+      <ellipse cx="82"  cy="248" rx="26" ry="20" fill="#b07540" transform="rotate(-10 82 248)"/>
+      <ellipse cx="138" cy="248" rx="26" ry="20" fill="#b07540" transform="rotate(10 138 248)"/>
+      <ellipse cx="82"  cy="255" rx="30" ry="14" fill="#9a6030"/>
+      <ellipse cx="138" cy="255" rx="30" ry="14" fill="#9a6030"/>
+
+      <!-- ── Ears ── -->
+      <circle cx="55"  cy="62" r="28" fill="#c8945a"/>
+      <circle cx="55"  cy="62" r="16" fill="#e8a07a"/>
+      <circle cx="165" cy="62" r="28" fill="#c8945a"/>
+      <circle cx="165" cy="62" r="16" fill="#e8a07a"/>
+
+      <!-- ── Head ── -->
+      <ellipse cx="110" cy="108" rx="72" ry="68" fill="#c8945a"/>
+
+      <!-- ── Muzzle ── -->
+      <ellipse cx="110" cy="128" rx="34" ry="26" fill="#e8c49a"/>
+
+      <!-- ── Nose ── -->
+      <ellipse cx="110" cy="116" rx="14" ry="10" fill="#3d1a06"/>
+
+      <!-- ── Blush cheeks (shown only when happy) ── -->
+      <ellipse class="blush" cx="72"  cy="125" rx="18" ry="10" fill="#ff9eb5" opacity="0.55"/>
+      <ellipse class="blush" cx="148" cy="125" rx="18" ry="10" fill="#ff9eb5" opacity="0.55"/>
+
+      <!-- ── Eyes ── -->
+      <!-- Left eye white -->
+      <circle cx="88" cy="96" r="18" fill="white"/>
+      <!-- Right eye white -->
+      <circle cx="132" cy="96" r="18" fill="white"/>
+      <!-- Left pupil -->
+      <circle id="pupil-l" cx="89" cy="97" r="11" fill="#1a0a00"/>
+      <!-- Right pupil -->
+      <circle id="pupil-r" cx="131" cy="97" r="11" fill="#1a0a00"/>
+      <!-- shine -->
+      <circle cx="83" cy="91" r="4" fill="white"/>
+      <circle cx="127" cy="91" r="4" fill="white"/>
+
+      <!-- ── Eyebrows ── -->
+      <path id="brow-l" class="brow-l" d="M73,76 Q88,68 103,76"/>
+      <path id="brow-r" class="brow-r" d="M117,76 Q132,68 147,76"/>
+
+      <!-- ── Tears (crying only) ── -->
+      <ellipse id="tear-l" class="tear" cx="82"  cy="113" rx="5" ry="9"/>
+      <ellipse id="tear-r" class="tear" cx="136" cy="113" rx="5" ry="9"/>
+
+      <!-- ── Mouth ── -->
+      <!-- Default: slight sad downward curve -->
+      <path id="mouth-path" d="M92,138 Q110,130 128,138" stroke="#3d1a06" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+      <!-- ── Belly heart (happy only) ── -->
+      <text id="belly-heart" x="110" y="215" text-anchor="middle" font-size="28">❤️</text>
+    </svg>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-forgive" id="btn-forgive">Maaf karti hun ❤️</button>
+    <button class="btn btn-no"      id="btn-no">Nahi karungi 😡</button>
+  </div>
+
+  <script>
+    /* ── Floating hearts ── */
+    const hBg = document.getElementById('hearts-bg');
+    ['❤️','💕','💖','🌸','✨'].forEach((e,i) => {
+      for(let j=0;j<4;j++){
+        const h = document.createElement('span');
+        h.className = 'heart-bg';
+        h.textContent = e;
+        h.style.left = Math.random()*100+'vw';
+        h.style.animationDuration = (Math.random()*5+5)+'s';
+        h.style.animationDelay    = (Math.random()*8)+'s';
+        hBg.appendChild(h);
+      }
+    });
+
+    /* ── Elements ── */
+    const wrap   = document.getElementById('teddy-wrap');
+    const title  = document.getElementById('page-title');
+    const msg    = document.getElementById('page-msg');
+    const btnF   = document.getElementById('btn-forgive');
+    const btnN   = document.getElementById('btn-no');
+    const petals = document.getElementById('petals');
+
+    /* SVG face parts */
+    const mouth   = document.getElementById('mouth-path');
+    const browL   = document.getElementById('brow-l');
+    const browR   = document.getElementById('brow-r');
+    const tearL   = document.getElementById('tear-l');
+    const tearR   = document.getElementById('tear-r');
+    const heart   = document.getElementById('belly-heart');
+    const pupilL  = document.getElementById('pupil-l');
+    const pupilR  = document.getElementById('pupil-r');
+
+    /* expression presets */
+    const EXPR = {
+      sad: {
+        mouth: 'M92,142 Q110,134 128,142',      // flat / slight down
+        browL: 'M73,72 Q88,80 103,72',           // inner brows raised (sad V)
+        browR: 'M117,72 Q132,80 147,72',
+        pupilY: 100, tears: false, blush: false, heart: false,
+      },
+      happy: {
+        mouth: 'M90,132 Q110,150 130,132',       // big smile arc
+        browL: 'M73,76 Q88,65 103,76',           // raised happy
+        browR: 'M117,76 Q132,65 147,76',
+        pupilY: 95, tears: false, blush: true, heart: true,
+      },
+      crying: {
+        mouth: 'M92,144 Q110,135 128,144',       // pulled down corners
+        browL: 'M73,70 Q88,80 103,70',           // extreme sad brows
+        browR: 'M117,70 Q132,80 147,70',
+        pupilY: 102, tears: true, blush: false, heart: false,
+      },
+    };
+
+    function setExpression(name) {
+      const e = EXPR[name];
+      mouth.setAttribute('d', e.mouth);
+      browL.setAttribute('d', e.browL);
+      browR.setAttribute('d', e.browR);
+      pupilL.setAttribute('cy', e.pupilY);
+      pupilR.setAttribute('cy', e.pupilY);
+
+      // tears
+      tearL.style.opacity = e.tears ? '1' : '0';
+      tearR.style.opacity = e.tears ? '1' : '0';
+
+      // blush
+      document.querySelectorAll('.blush').forEach(b => b.style.opacity = e.blush ? '0.55' : '0');
+
+      // belly heart
+      heart.style.opacity = e.heart ? '1' : '0';
+
+      // wrap class
+      wrap.classList.remove('happy','crying');
+      if(name === 'happy')  wrap.classList.add('happy');
+      if(name === 'crying') wrap.classList.add('crying');
+    }
+
+    /* start sad */
+    setExpression('sad');
+
+    /* ── Forgive ── */
+    btnF.addEventListener('click', () => {
+      setExpression('happy');
+      title.textContent = 'Yayyyy! 🥰';
+      msg.textContent   = 'Thank you Pooja! You are the best. I love you so much ❤️ Promise, aage se aisa nahi karunga!';
+      startFlowers();
+    });
+
+    /* ── No ── */
+    let noCount = 0;
+    const noLines = [
+      'Please kar do na Pooja 😔 Sachchi sorry hun...',
+      'Pooja please... bohot bura lag raha hai 🥺',
+      'Ek baar maaf kar do na... bahut zyada miss karunga tumhe 💔',
+    ];
+    btnN.addEventListener('click', () => {
+      noCount++;
+      setExpression('crying');
+      title.textContent = 'Uff... 💔';
+      msg.textContent   = noLines[Math.min(noCount-1, noLines.length-1)];
+      if (noCount >= 2) {
+        const dx = (Math.random()-0.5)*120, dy = (Math.random()-0.5)*40;
+        btnN.style.transform = `translate(${dx}px,${dy}px)`;
+        btnN.style.transition = 'transform 0.3s ease';
+      }
+    });
+
+    /* ── Flower shower ── */
+    function startFlowers() {
+      petals.innerHTML = '';
+      const icons = ['🌸','🌹','💐','🌺','🌷','💖','✨','💫'];
+      for(let i=0; i<60; i++){
+        setTimeout(()=>{
+          const p = document.createElement('span');
+          p.className = 'petal';
+          p.textContent = icons[Math.floor(Math.random()*icons.length)];
+          p.style.left = Math.random()*100+'vw';
+          p.style.fontSize = (Math.random()*16+14)+'px';
+          p.style.animationDuration = (Math.random()*2.5+2)+'s';
+          petals.appendChild(p);
+          setTimeout(()=>p.remove(), 5000);
+        }, i*80);
+      }
+    }
+  </script>
+</body>
+</html>
